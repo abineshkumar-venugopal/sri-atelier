@@ -6,8 +6,8 @@
 
 /** Small terracotta-or-ash kicker above a section title. */
 export const eyebrowClass =
-  "mb-4 text-eyebrow uppercase tracking-[0.25em] text-ash";
+  "mb-4 text-eyebrow font-medium uppercase tracking-[0.25em] text-ash";
 
 /** Large display heading that follows an eyebrow. */
 export const sectionTitleClass =
-  "mb-14 font-display text-[clamp(2.2rem,4vw,3.5rem)] font-light leading-[1.1] tracking-[-0.01em]";
+  "mb-14 font-display text-[clamp(2.5rem,4vw,3.5rem)] font-medium leading-[1.1] tracking-[-0.01em]";

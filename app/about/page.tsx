@@ -13,7 +13,7 @@ import { values } from "@/lib/data";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Sixteen years of architecture and interior design practice across South India — the story and principles behind SRI ATELIER.",
+    "Sri Atelier is a Puducherry-based architecture and interior design studio creating beautiful, functional, and comfortable spaces.",
 };
 
 const valueDelays = [undefined, 1, 2, 3] as const;
@@ -33,48 +33,69 @@ export default function AboutPage() {
         <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[rgb(42_38_34/55%)] from-40% to-[rgb(42_38_34/15%)]" />
         <div className="relative z-[2]">
           <p className="mb-5 text-eyebrow uppercase tracking-[0.25em] text-stone">
-            Who We Are
+            About SRI ATELIER
           </p>
           <h1 className="font-display text-[clamp(3.5rem,8vw,8rem)] font-light leading-[0.9] tracking-[-0.02em] text-paper">
-            About
+            Designing spaces,
             <br />
-            <em className="italic text-terracotta-light">SRI ATELIER</em>
+            <em className="italic text-terracotta-light">creating experiences</em>
           </h1>
         </div>
       </div>
 
-      <div className="grid items-start gap-20 px-6 py-25 md:grid-cols-[1fr_2fr] md:px-15">
-        <div className="sticky top-30 font-display text-[5rem] font-light leading-none text-fog">
-          2008
-        </div>
-        <div>
+      <section className="relative isolate overflow-hidden px-6 py-25 md:px-15 md:py-32">
+        <Image
+          src="/About-SRI-ATELIER-background.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="pointer-events-none absolute inset-0 z-0 object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] bg-paper/15"
+        />
+        <div className="relative z-[2] mx-auto max-w-4xl text-center">
           <Reveal
             as="p"
-            className="mb-8 font-display text-2xl font-light leading-[1.7] text-ink"
+            className={`${eyebrowClass} text-center font-semibold`}
+            direction="left"
           >
-            We founded SRI ATELIER with a single belief: that great architecture
-            is not about spectacle, but about the quiet intelligence of
-            well-considered space.
+            About SRI ATELIER
           </Reveal>
           <Reveal
             as="p"
-            className="mb-8 text-base leading-[1.9] text-ash"
+            className="mx-auto mb-8 max-w-3xl font-display text-2xl font-normal leading-[1.7] text-ink"
+          >
+            Sri Atelier is a Puducherry-based architecture and interior design
+            studio focused on creating beautiful, functional, and comfortable
+            spaces.
+          </Reveal>
+          <Reveal
+            as="p"
+            className="mx-auto mb-8 max-w-3xl text-base leading-[1.9] text-ash"
             delay={1}
           >
-            Over sixteen years and across sixty-four projects, we have worked
-            with homeowners, developers, and institutions across South India —
-            each commission approached as a singular opportunity to create
-            something that will outlast the moment of its making.
+            We turn ideas into thoughtful designs through creative planning,
+            quality work, and attention to detail. Every project is designed
+            around the client&apos;s needs and vision.
+          </Reveal>
+          <Reveal
+            as="p"
+            className="font-display text-[1.35rem] italic leading-[1.6] text-ink"
+            delay={2}
+          >
+            Sri Atelier – Thoughtful Design. Timeless Spaces.
           </Reveal>
         </div>
-      </div>
+      </section>
 
       <div className="bg-stone px-6 py-20 md:px-15">
-        <p className={eyebrowClass}>Our Principles</p>
+        <p className={eyebrowClass}>Our Design Philosophy</p>
         <Reveal as="h2" className={sectionTitleClass}>
-          What we
+          The Ideas
           <br />
-          believe in
+          <em>Behind Every Space</em>
         </Reveal>
         <div className="mt-13 grid grid-cols-2 md:grid-cols-4">
           {values.map((value, i) => (

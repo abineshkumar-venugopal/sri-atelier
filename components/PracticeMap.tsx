@@ -10,35 +10,27 @@ import { cn } from "@/lib/utils";
 const practices = [
   {
     num: "01",
-    name: "Architecture",
+    name: "Commercial & Hospitality",
     description:
-      "Buildings shaped around light, climate, movement, and the life that will unfold inside them.",
+      "Retail showrooms, corporate offices, restaurants, cafeterias, resorts, and healthcare spaces.",
     image:
       "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=85&fit=crop",
   },
   {
     num: "02",
-    name: "Interior",
+    name: "Residential",
     description:
-      "Rooms resolved through proportion, material, furniture, and the quiet details people feel every day.",
+      "Custom homes, villas, exterior elevations, modular kitchens, living areas, and traditional pooja rooms.",
     image:
       "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=85&fit=crop",
   },
   {
     num: "03",
-    name: "Landscape",
+    name: "End-to-End Design & Delivery",
     description:
-      "Outdoor spaces designed as living architecture, bringing shade, planting, water, and weather together.",
+      "Architectural planning, space planning, 3D visualisation, working drawings, interior execution, and project coordination.",
     image:
       "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=1200&q=85&fit=crop",
-  },
-  {
-    num: "04",
-    name: "Execution",
-    description:
-      "Close coordination from drawing to site, protecting the idea through every material, trade, and finish.",
-    image:
-      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=85&fit=crop",
   },
 ] as const;
 
@@ -49,12 +41,12 @@ export default function PracticeMap() {
   return (
     <section className="bg-paper px-6 py-25 md:px-15">
       <Reveal as="p" className={eyebrowClass}>
-        The Practice
+        What We Do
       </Reveal>
       <Reveal as="h2" className={sectionTitleClass} delay={1}>
-        One idea,
+        Design, detail,
         <br />
-        <em>many disciplines.</em>
+        <em>and delivery.</em>
       </Reveal>
 
       <div className="mt-14 grid items-stretch gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-16">

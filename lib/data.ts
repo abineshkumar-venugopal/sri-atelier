@@ -505,27 +505,27 @@ export interface Value {
 export const values: Value[] = [
   {
     num: "01",
-    name: "Restraint",
+    name: "Purposeful Design",
     description:
-      "We add nothing that does not serve the whole. Every element earns its place.",
+      "Every space begins with a purpose. We create designs where every detail serves a function and adds value to the space.",
   },
   {
     num: "02",
-    name: "Material Honesty",
+    name: "Honest Materials",
     description:
-      "We use materials for what they are, not what they can be made to resemble.",
+      "We believe in choosing materials for their natural character, quality, and ability to bring warmth and balance to a design.",
   },
   {
     num: "03",
-    name: "Context",
+    name: "Designed for Its Surroundings",
     description:
-      "Architecture that belongs — to its site, its climate, its culture, its time.",
+      "Every place has its own identity. We consider its surroundings, climate, culture, and people to create designs that feel naturally connected.",
   },
   {
     num: "04",
-    name: "Longevity",
+    name: "Beyond Trends",
     description:
-      "We design for decades, not for trends. Beauty that deepens with age.",
+      "Good design should stand the test of time. We create spaces that remain relevant, functional, and beautiful for years to come.",
   },
 ];
 

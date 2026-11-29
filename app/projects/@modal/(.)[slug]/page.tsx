@@ -14,7 +14,7 @@ export default async function InterceptedProjectModal({
 
   return (
     <Modal title={project.name}>
-      <ProjectDetail project={project} />
+      <ProjectDetail project={project} modal />
     </Modal>
   );
 }
