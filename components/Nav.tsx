@@ -103,7 +103,7 @@ export default function Nav() {
                 <Button
                   variant="dark"
                   // A pill, which --radius: 0 would otherwise square off.
-                  className="rounded-full px-6 py-2.5 text-[0.75rem] tracking-[0.15em]"
+                  className="rounded-full px-6 py-2.5 text-[0.75rem] font-semibold tracking-[0.15em]"
                 >
                   {link.label}
                 </Button>
@@ -118,7 +118,7 @@ export default function Nav() {
               aria-current={current ? "page" : undefined}
               // Hover: the letters hop in a wave (see HoverWave), the text
               // brightens, and the underline draws in from the left.
-              className="group/link relative text-[0.75rem] uppercase tracking-[0.15em] text-paper/80 transition-colors duration-300 hover:text-paper after:absolute after:inset-x-0 after:-bottom-[3px] after:h-px after:origin-right after:scale-x-0 after:bg-terracotta after:transition-transform after:duration-400 after:ease-forma hover:after:origin-left hover:after:scale-x-100 data-[current=true]:text-paper data-[current=true]:after:origin-left data-[current=true]:after:scale-x-100 group-data-[scrolled=true]:text-ash group-data-[scrolled=true]:hover:text-ink group-data-[scrolled=true]:data-[current=true]:text-ink"
+              className="group/link relative text-[0.75rem] font-medium uppercase tracking-[0.15em] text-paper/80 transition-colors duration-300 hover:text-paper after:absolute after:inset-x-0 after:-bottom-[3px] after:h-px after:origin-right after:scale-x-0 after:bg-terracotta after:transition-transform after:duration-400 after:ease-forma hover:after:origin-left hover:after:scale-x-100 data-[current=true]:text-paper data-[current=true]:after:origin-left data-[current=true]:after:scale-x-100 group-data-[scrolled=true]:text-ash group-data-[scrolled=true]:hover:text-ink group-data-[scrolled=true]:data-[current=true]:text-ink"
             >
               <HoverWave text={link.label} />
             </Link>

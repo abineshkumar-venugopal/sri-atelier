@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import {
   useRevealVisible,
   revealClassName,
+  type RevealEffect,
   type RevealDirection,
 } from "@/lib/useReveal";
 
@@ -13,12 +14,14 @@ export default function Reveal({
   as,
   delay,
   direction,
+  effect,
   className = "",
   children,
 }: {
   as?: ElementType;
   delay?: 1 | 2 | 3 | 4;
   direction?: RevealDirection;
+  effect?: RevealEffect;
   className?: string;
   children: ReactNode;
 }) {
@@ -29,7 +32,7 @@ export default function Reveal({
   return (
     <Tag
       ref={ref}
-      className={cn(revealClassName(visible, delay, direction), className)}
+      className={cn(revealClassName(visible, delay, direction, effect), className)}
     >
       {children}
     </Tag>

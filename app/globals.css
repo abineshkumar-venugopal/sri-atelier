@@ -87,7 +87,7 @@
     @apply font-sans;
   }
   body {
-    font-weight: 300;
+    font-weight: 400;
     overflow-x: hidden;
     @apply bg-background text-foreground;
   }

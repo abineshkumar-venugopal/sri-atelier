@@ -131,9 +131,6 @@ export default function HomePage() {
             className="home-image-entrance transition-transform duration-800 ease-forma group-hover:scale-[1.03]"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
-          <div className="pointer-events-none absolute top-5 right-5 font-display text-[5rem] font-light leading-none text-white/55 [text-shadow:0_2px_20px_rgb(0_0_0/40%)]">
-            2008
-          </div>
         </Reveal>
 
         <div>
@@ -146,11 +143,11 @@ export default function HomePage() {
             delay={1}
             direction="up"
           >
-            Design is not
+            Creating spaces
             <br />
-            decoration — it is
+            with purpose
             <br />
-            civilization.
+            and vision.
           </Reveal>
           <Reveal
             as="p"
@@ -158,10 +155,9 @@ export default function HomePage() {
             delay={2}
             direction="up"
           >
-            We are a Chennai-based architecture and design studio with over five
-            years of practice. Our work spans residential, commercial, and
-            cultural projects, each defined by restraint, material honesty, and
-            a deep understanding of place.
+            Sri Atelier is an architecture and interior design studio based in
+            Puducherry, dedicated to designing spaces that combine aesthetics,
+            functionality, and thoughtful planning.
           </Reveal>
           <Reveal
             as="p"
@@ -169,8 +165,16 @@ export default function HomePage() {
             delay={3}
             direction="up"
           >
-            Every project begins with listening — to the site, the client, the
-            light, and the land.
+            We focus on understanding each client&apos;s needs and transforming
+            their ideas into practical, elegant, and timeless designs.
+          </Reveal>
+          <Reveal
+            as="p"
+            className="mb-5 font-display text-[1.25rem] italic leading-[1.7] text-ink"
+            delay={4}
+            direction="up"
+          >
+            Thoughtful design. Timeless spaces.
           </Reveal>
           <Reveal as="div" delay={4} direction="up">
             <Link
@@ -193,7 +197,12 @@ export default function HomePage() {
         id="services"
         className={cn(sectionPadding, "scroll-mt-24 bg-mist")}
       >
-        <Reveal as="div" direction="left" className={eyebrowClass}>
+        <Reveal
+          as="div"
+          direction="left"
+          effect="slide"
+          className={eyebrowClass}
+        >
           What We Do
         </Reveal>
         <Reveal
@@ -201,6 +210,7 @@ export default function HomePage() {
           className={sectionTitleClass}
           delay={1}
           direction="right"
+          effect="slide"
         >
           Services
         </Reveal>
@@ -325,12 +335,7 @@ export default function HomePage() {
         <Reveal as="p" direction="up" className={eyebrowClass}>
           Portfolio
         </Reveal>
-        <Reveal
-          as="h2"
-          className={sectionTitleClass}
-          delay={1}
-          direction="up"
-        >
+        <Reveal as="h2" className={sectionTitleClass} delay={1} direction="up">
           Featured
           <br />
           Projects
@@ -356,7 +361,7 @@ export default function HomePage() {
         )}
       >
         <Image
-          src="/process.png"
+          src="/process-background.png"
           alt=""
           fill
           sizes="100vw"
@@ -367,7 +372,12 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 -z-10 bg-paper/45"
         />
         <div className="relative z-10">
-          <Reveal as="p" direction="left" className={eyebrowClass}>
+          <Reveal
+            as="p"
+            direction="left"
+            effect="slide"
+            className={eyebrowClass}
+          >
             How We Work
           </Reveal>
           <Reveal
@@ -375,6 +385,7 @@ export default function HomePage() {
             className={sectionTitleClass}
             delay={1}
             direction="right"
+            effect="slide"
           >
             Our Process
           </Reveal>
@@ -386,12 +397,7 @@ export default function HomePage() {
         <Reveal as="p" direction="up" className={eyebrowClass}>
           In Their Words
         </Reveal>
-        <Reveal
-          as="h2"
-          className={sectionTitleClass}
-          delay={1}
-          direction="up"
-        >
+        <Reveal as="h2" className={sectionTitleClass} delay={1} direction="up">
           Client
           <br />
           Stories

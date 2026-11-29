@@ -32,36 +32,40 @@ export default function ProjectsPage() {
       <div className="px-6 pt-35 pb-15 md:px-15 md:pt-45 md:pb-24">
         <Reveal
           as="h1"
-          className="font-sans text-[clamp(2.75rem,5.4vw,5.25rem)] font-light leading-none uppercase tracking-[-0.03em]"
+          className="font-display text-[clamp(3.5rem,8vw,8rem)] font-light leading-[0.9] tracking-[-0.02em]"
         >
           Our Projects
         </Reveal>
-        <nav aria-label="Breadcrumb" className="mt-8 flex items-center gap-3 text-[0.72rem] uppercase tracking-[0.16em]">
-          <Link href="/" className="text-terracotta transition-colors duration-300 hover:text-terracotta-dark">
-            Home
-          </Link>
-          <ArrowRightIcon aria-hidden="true" className="size-3.5 text-terracotta" />
-          <span className="text-ash">Projects</span>
-        </nav>
+        <Reveal delay={1} className="mt-8">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-3 text-[0.72rem] uppercase tracking-[0.16em]">
+            <Link href="/" className="text-terracotta transition-colors duration-300 hover:text-terracotta-dark">
+              Home
+            </Link>
+            <ArrowRightIcon aria-hidden="true" className="size-3.5 text-terracotta" />
+            <span className="text-ash">Projects</span>
+          </nav>
+        </Reveal>
       </div>
 
-      <div className="flex overflow-x-auto border-t border-fog px-6 md:px-15">
-        {filters.map((f) => (
-          <button
-            key={f.key}
-            type="button"
-            data-active={active === f.key}
-            onClick={() => setActive(f.key)}
-            className={cn(
-              "relative shrink-0 px-0 py-5 pr-10 text-[0.72rem] uppercase tracking-[0.16em] text-ash transition-colors duration-300 hover:text-ink",
-              "after:absolute after:inset-x-0 after:right-10 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-terracotta after:transition-transform after:duration-300 after:ease-forma",
-              "data-[active=true]:text-ink data-[active=true]:after:scale-x-100"
-            )}
-          >
-            {f.label}
-          </button>
-        ))}
-      </div>
+      <Reveal className="border-t border-fog">
+        <div className="flex overflow-x-auto px-6 md:px-15">
+          {filters.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              data-active={active === f.key}
+              onClick={() => setActive(f.key)}
+              className={cn(
+                "relative shrink-0 px-0 py-5 pr-10 text-[0.72rem] uppercase tracking-[0.16em] text-ash transition-colors duration-300 hover:text-ink",
+                "after:absolute after:inset-x-0 after:right-10 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-terracotta after:transition-transform after:duration-300 after:ease-forma",
+                "data-[active=true]:text-ink data-[active=true]:after:scale-x-100"
+              )}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 gap-5 px-6 py-12 md:grid-cols-2 md:gap-8 md:px-15 md:py-16">
         {projects.map((project, i) => (
@@ -74,7 +78,10 @@ export default function ProjectsPage() {
         ))}
       </div>
 
-      <section className="relative mt-8 min-h-[520px] overflow-hidden md:min-h-[560px]">
+      <Reveal
+        as="section"
+        className="relative mt-8 min-h-[520px] overflow-hidden md:min-h-[560px]"
+      >
         <Image
           src="/gallery-2/residential/interior/ram kumar residence/hall/3_PDFsam_ram kumar.jpg"
           alt="Warm contemporary living interior"
@@ -87,7 +94,7 @@ export default function ProjectsPage() {
         <div className="relative z-[1] flex min-h-[520px] flex-col justify-center px-10 py-16 md:min-h-[560px] md:px-15">
           <Reveal
             as="h2"
-            className="max-w-[760px] font-sans text-[clamp(2.25rem,4.7vw,5rem)] font-light leading-[1.12] uppercase text-paper"
+            className="max-w-[760px] font-display text-[clamp(2.5rem,6vw,5.5rem)] font-light leading-[1.05] text-paper"
           >
             Transforming Visions
             <br />
@@ -116,7 +123,7 @@ export default function ProjectsPage() {
             </ContactTrigger>
           </Reveal>
         </div>
-      </section>
+      </Reveal>
 
       <Footer />
     </>

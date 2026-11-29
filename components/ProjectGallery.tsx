@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { createPortal } from "react-dom";
 import {
   MaximizeIcon,
   MinimizeIcon,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 
 import OrientationImage from "@/components/OrientationImage";
+import Reveal from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import {
   Carousel,
@@ -24,6 +26,8 @@ import CarouselArrow from "@/components/ui/carousel-arrow";
 /** "01 / 04". Zero-padded to match the numbering elsewhere on the site. */
 const counter = (index: number, total: number) =>
   `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+
+const galleryDelays = [undefined, 1, 2, 3] as const;
 
 /** Tracks which slide an embla instance is showing. */
 function useSelectedIndex(api: CarouselApi) {
@@ -127,58 +131,59 @@ export default function ProjectGallery({
 
   return (
     <>
-      <Carousel
-        className="group/carousel relative mx-auto h-[min(56.25vw,70vh)] w-[calc(100%-3rem)] max-w-[1180px] overflow-hidden bg-stone md:w-[68%]"
-        setApi={setApi}
-        opts={{ loop: true }}
-      >
-        <CarouselContent className="ml-0 h-[min(56.25vw,70vh)]">
-          {images.map((src, i) => (
-            <CarouselItem key={`${src}-${i}`} className="relative h-full pl-0">
-              <button
-                type="button"
-                aria-label={`View ${name}, photo ${i + 1} full screen`}
-                onClick={() => {
-                  setStartIndex(i);
-                  setZoomed(false);
-                  setOpen(true);
-                }}
-                className="absolute inset-0 z-[1]"
+      <Reveal className="mx-auto w-[calc(100%-3rem)] max-w-[1180px] md:w-[68%]">
+        <Carousel
+          className="group/carousel relative h-[min(56.25vw,70vh)] w-full overflow-hidden bg-stone"
+          setApi={setApi}
+          opts={{ loop: true }}
+        >
+          <CarouselContent className="ml-0 h-[min(56.25vw,70vh)]">
+            {images.map((src, i) => (
+              <CarouselItem key={`${src}-${i}`} className="relative h-full pl-0">
+                <button
+                  type="button"
+                  aria-label={`View ${name}, photo ${i + 1} full screen`}
+                  onClick={() => {
+                    setStartIndex(i);
+                    setZoomed(false);
+                    setOpen(true);
+                  }}
+                  className="absolute inset-0 z-[1]"
+                >
+                  <OrientationImage
+                    src={src}
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    preload={i === 0}
+                  />
+                </button>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+
+          {several && (
+            <>
+              <CarouselArrow
+                direction="prev"
+                label="Previous photo"
+                onClick={() => api?.scrollPrev()}
+              />
+              <CarouselArrow
+                direction="next"
+                label="Next photo"
+                onClick={() => api?.scrollNext()}
+              />
+              <p
+                aria-live="polite"
+                className="absolute bottom-5 left-6 z-10 rounded-full bg-ink/40 px-3.5 py-1.5 text-micro tracking-[0.2em] text-paper backdrop-blur-sm md:bottom-8 md:left-15"
               >
-                <OrientationImage
-                  src={src}
-                  alt=""
-                  fill
-                  sizes="100vw"
-                  preload={i === 0}
-                />
-              </button>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-
-        {several && (
-          <>
-            <CarouselArrow
-              direction="prev"
-              label="Previous photo"
-              onClick={() => api?.scrollPrev()}
-            />
-            <CarouselArrow
-              direction="next"
-              label="Next photo"
-              onClick={() => api?.scrollNext()}
-            />
-            <p
-              aria-live="polite"
-              className="absolute bottom-5 left-6 z-10 rounded-full bg-ink/40 px-3.5 py-1.5 text-micro tracking-[0.2em] text-paper backdrop-blur-sm md:bottom-8 md:left-15"
-            >
-              {counter(index, images.length)}
-            </p>
-          </>
-        )}
-
-      </Carousel>
+                {counter(index, images.length)}
+              </p>
+            </>
+          )}
+        </Carousel>
+      </Reveal>
 
       {children}
 
@@ -187,52 +192,69 @@ export default function ProjectGallery({
           aria-label={`${name} project gallery`}
           className="bg-mist px-6 py-16 md:px-[15%] md:py-20"
         >
-          <p className="mb-5 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ink">
+          <Reveal
+            as="p"
+            className="mb-5 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ink"
+          >
             Explore Our Gallery
-          </p>
+          </Reveal>
           <div className="mb-10 flex items-end justify-between gap-4">
-            <h2 className="font-sans text-[clamp(2.25rem,4vw,4.25rem)] font-light uppercase tracking-[-0.03em] text-ink">
+            <Reveal
+              as="h2"
+              delay={1}
+              className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-[1.05] tracking-[-0.02em] text-ink"
+            >
               {name}
-            </h2>
-            <span className="text-micro tracking-[0.15em] text-ash">
+            </Reveal>
+            <Reveal
+              as="span"
+              delay={2}
+              className="text-micro tracking-[0.15em] text-ash"
+            >
               {String(images.length).padStart(2, "0")} PHOTOS
-            </span>
+            </Reveal>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((src, i) => (
-              <button
+              <Reveal
                 key={`${src}-${i}`}
-                type="button"
-                aria-label={`Open photo ${i + 1} of ${images.length} full screen`}
-                aria-pressed={index === i}
-                onClick={() => {
-                  api?.scrollTo(i, true);
-                  setStartIndex(i);
-                  setZoomed(false);
-                  setOpen(true);
-                }}
-                className={`group relative aspect-[4/3] overflow-hidden border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta ${
-                  index === i ? "border-terracotta" : "border-fog"
-                }`}
+                delay={galleryDelays[i % galleryDelays.length]}
               >
-                <OrientationImage
-                  src={src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1280px) 16vw, (min-width: 768px) 24vw, 48vw"
-                  className="transition-transform duration-500 ease-forma group-hover:scale-105"
-                />
-                <span className="absolute bottom-2 left-2 bg-ink/70 px-2 py-1 text-micro tracking-[0.12em] text-paper">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </button>
+                <button
+                  type="button"
+                  aria-label={`Open photo ${i + 1} of ${images.length} full screen`}
+                  aria-pressed={index === i}
+                  onClick={() => {
+                    api?.scrollTo(i, true);
+                    setStartIndex(i);
+                    setZoomed(false);
+                    setOpen(true);
+                  }}
+                  className={`group relative aspect-[4/3] w-full overflow-hidden border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta ${
+                    index === i ? "border-terracotta" : "border-fog"
+                  }`}
+                >
+                  <OrientationImage
+                    src={src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 16vw, (min-width: 768px) 24vw, 48vw"
+                    className="transition-transform duration-500 ease-forma group-hover:scale-105"
+                  />
+                  <span className="absolute bottom-2 left-2 bg-ink/70 px-2 py-1 text-micro tracking-[0.12em] text-paper">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </button>
+              </Reveal>
             ))}
           </div>
         </section>
       )}
 
-      {open && (
-        <div
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
           role="dialog"
           aria-modal="false"
           aria-label={`${name} photo viewer`}
@@ -300,7 +322,7 @@ export default function ProjectGallery({
                     alt={`${name}, photo ${i + 1} of ${images.length}`}
                     fill
                     className={cn(
-                      "pointer-events-auto object-contain p-4 transition-transform duration-300 ease-forma md:px-28 md:py-20",
+                      "pointer-events-none object-contain p-4 transition-transform duration-300 ease-forma md:px-28 md:py-20",
                       zoomed && "scale-125 cursor-zoom-out"
                     )}
                     sizes="100vw"
@@ -339,8 +361,9 @@ export default function ProjectGallery({
             )}
 
           </Carousel>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

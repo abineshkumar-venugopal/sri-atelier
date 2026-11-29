@@ -46,15 +46,17 @@ const DELAY_CLASSNAMES = {
 } as const;
 
 export type RevealDirection = "up" | "left" | "right";
+export type RevealEffect = "fade" | "slide";
 
 /**
- * Fade-and-slide on scroll. Pair with `useRevealVisible` so the element
- * animates once, the first time it enters the viewport.
+ * Reveals an element once when it enters the viewport. Fade is the site-wide
+ * default; selected sections can opt into a directional slide.
  */
 export function revealClassName(
   visible: boolean,
   delay?: 1 | 2 | 3 | 4,
   direction: RevealDirection = "up",
+  effect: RevealEffect = "fade",
 ) {
   const startPosition =
     direction === "up"
@@ -66,10 +68,16 @@ export function revealClassName(
     direction === "up" ? "translate-y-0" : "translate-x-0";
 
   return cn(
-    "transition-[opacity,transform,translate] duration-1500 ease-forma",
-    visible
-      ? cn(visiblePosition, "opacity-100")
-      : cn(startPosition, "opacity-0"),
+    effect === "slide"
+      ? "transition-[opacity,transform,translate] duration-1500 ease-forma"
+      : "transition-opacity duration-2000 ease-forma",
+    effect === "slide"
+      ? visible
+        ? cn(visiblePosition, "opacity-100")
+        : cn(startPosition, "opacity-0")
+      : visible
+        ? "opacity-100"
+        : "opacity-0",
     delay && DELAY_CLASSNAMES[delay],
   );
 }
