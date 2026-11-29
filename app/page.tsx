@@ -8,6 +8,7 @@ import OrientationImage from "@/components/OrientationImage";
 import ServiceCard from "@/components/ServiceCard";
 import ProjectCard from "@/components/ProjectCard";
 import ProcessTimeline from "@/components/ProcessTimeline";
+import ProcessBackground from "@/components/ProcessBackground";
 import Reveal from "@/components/Reveal";
 import Footer from "@/components/Footer";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
@@ -39,6 +40,14 @@ const featuredItems = homeFeaturedSlugs
 
 const serviceDelays = [undefined, 1, 2, undefined, 1, 2] as const;
 const featuredDelays = [undefined, 1, 2, 3, undefined, 1] as const;
+const heroSlides = [
+  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=80&fit=crop",
+  "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1800&q=80&fit=crop",
+  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800&q=80&fit=crop",
+  "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=1800&q=80&fit=crop",
+  "https://images.unsplash.com/photo-1722188166196-a68440b0bc0d?w=1800&q=80&fit=crop",
+  "https://images.unsplash.com/photo-1782803432396-e168aa0e54a1?w=1800&q=80&fit=crop",
+] as const;
 
 /** Section padding shared by most bands on this page. */
 const sectionPadding = "px-6 py-25 md:px-15";
@@ -46,16 +55,16 @@ const sectionPadding = "px-6 py-25 md:px-15";
 export default function HomePage() {
   return (
     <>
-      <section className="relative flex h-screen min-h-175 items-center overflow-hidden">
+      <section className="relative flex h-screen min-h-175 items-end overflow-hidden pb-24">
         <Parallax
           className="absolute inset-0 h-[115%] will-change-transform"
-          src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1800&q=85&fit=crop"
-          alt="Modern architecture"
+          src={heroSlides[0]}
+          alt=""
           mode="scroll"
           factor={0.38}
           preload
           imgClassName="object-[center_30%]"
-          video={{ webm: "/hero.webm", mp4: "/hero.mp4" }}
+          slides={heroSlides}
         />
         <div className="absolute inset-0 z-[1] bg-gradient-to-b from-[rgb(42_38_34/25%)] to-[rgb(42_38_34/50%)]" />
 
@@ -67,24 +76,22 @@ export default function HomePage() {
             Architecture &amp; Design Studio · Est. 2008
           </p> */}
           <h1 className="mb-7 animate-fade-up font-display text-[clamp(4rem,9vw,9rem)] font-light leading-[0.92] tracking-[-0.02em] opacity-0 [animation-delay:0.5s] [animation-duration:1.1s] max-md:text-[3.5rem]">
-            Spaces
+            Spaces that
             <br />
-            that <em className="italic text-terracotta-light">define</em>
-            <br />
-            lives.
+            <em className="italic text-terracotta-light">define</em> lives.
           </h1>
           <p className="mb-14 animate-fade-up text-[0.9rem] font-light tracking-[0.05em] text-paper/70 opacity-0 [animation-delay:0.75s]">
             We craft architecture that stands at the intersection of beauty and
             purpose.
           </p>
-          <div className="flex animate-fade-up justify-start gap-4 opacity-0 [animation-delay:1s]">
+          {/* <div className="flex animate-fade-up justify-start gap-4 opacity-0 [animation-delay:1s]">
             <Button asChild variant="light">
               <Link href="/projects">View Projects</Link>
             </Button>
-            {/* <Button asChild variant="outline">
+            <Button asChild variant="outline">
               <Link href="/quote">Get Quote</Link>
-            </Button> */}
-          </div>
+            </Button>
+          </div> */}
         </div>
 
         <div className="absolute bottom-10 left-1/2 z-[2] flex -translate-x-1/2 animate-fade-in flex-col items-center gap-2.5 text-micro uppercase tracking-[0.2em] text-paper/50 opacity-0 [animation-delay:1.5s]">
@@ -232,8 +239,8 @@ export default function HomePage() {
         <Parallax
           // Overhang matches the factor below, so the image always covers.
           className="absolute inset-x-0 -inset-y-[50%] will-change-transform"
-          src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?w=1800&q=80&fit=crop"
-          alt="Architecture detail"
+          src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1800&q=85&fit=crop"
+          alt="Luxury residential architecture"
           mode="center"
           factor={0.5}
         />
@@ -360,17 +367,7 @@ export default function HomePage() {
           "relative isolate scroll-mt-24 overflow-hidden bg-mist",
         )}
       >
-        <Image
-          src="/process-background.png"
-          alt=""
-          fill
-          sizes="100vw"
-          className="pointer-events-none absolute inset-0 -z-10 object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-paper/45"
-        />
+        <ProcessBackground />
         <div className="relative z-10">
           <Reveal
             as="p"

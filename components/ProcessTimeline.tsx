@@ -23,6 +23,7 @@ const WIDE_QUERY = "(min-width: 768px)";
 const CLEAR = 0.72;
 /** Used until the container has been measured, so first paint is sensible. */
 const FALLBACK = { width: 1000, rowHeight: 448 };
+const REVEAL_EDGE_SEGMENTS = 32;
 
 /** Every segment is a cubic — the connector has no straight runs. */
 type Segment = {
@@ -134,6 +135,51 @@ function buildLengthTable(
 
 type LengthTable = ReturnType<typeof buildLengthTable>["table"];
 
+function buildRevealClipPath(markerX: number, progress: number) {
+  const anchorIndex = Math.round(markerX * REVEAL_EDGE_SEGMENTS);
+  const waveEnvelope = Math.sin(Math.PI * progress);
+  const points = Array.from(
+    { length: REVEAL_EDGE_SEGMENTS + 1 },
+    (_, index) => {
+      const x =
+        index === anchorIndex ? markerX : index / REVEAL_EDGE_SEGMENTS;
+      const wave =
+        Math.sin(x * Math.PI * 8 + 0.6) * 0.014 +
+        Math.sin(x * Math.PI * 3 + 2.1) * 0.01 +
+        Math.sin(x * Math.PI * 20 + 0.9) * 0.0025;
+
+      return {
+        x,
+        y:
+          index === anchorIndex
+            ? progress
+            : progress + wave * waveEnvelope,
+      };
+    }
+  );
+
+  let d = `M 0 0 L 1 0 L 1 ${points[REVEAL_EDGE_SEGMENTS].y.toFixed(5)}`;
+
+  for (let i = REVEAL_EDGE_SEGMENTS; i > 0; i--) {
+    const current = points[i];
+    const next = points[i - 1];
+    const previous = points[Math.min(i + 1, REVEAL_EDGE_SEGMENTS)];
+    const after = points[Math.max(i - 2, 0)];
+    const control1 = {
+      x: current.x + (next.x - previous.x) / 6,
+      y: current.y + (next.y - previous.y) / 6,
+    };
+    const control2 = {
+      x: next.x - (after.x - current.x) / 6,
+      y: next.y - (after.y - current.y) / 6,
+    };
+
+    d += ` C ${control1.x.toFixed(5)} ${control1.y.toFixed(5)}, ${control2.x.toFixed(5)} ${control2.y.toFixed(5)}, ${next.x.toFixed(5)} ${next.y.toFixed(5)}`;
+  }
+
+  return `${d} L 0 0 Z`;
+}
+
 /** Point at `fraction` (0-1) of the connector arc length, in pixels. */
 export function pointAtFraction(table: LengthTable, fraction: number) {
   const total = table[table.length - 1].length;
@@ -237,6 +283,24 @@ export default function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
       if (pointerRef.current) {
         pointerRef.current.style.left = `${point.x}px`;
         pointerRef.current.style.top = `${point.y}px`;
+      }
+      const processSection = el.closest<HTMLElement>("#process");
+      if (processSection) {
+        const sectionRect = processSection.getBoundingClientRect();
+        const revealClip = processSection.querySelector<SVGPathElement>(
+          "[data-process-reveal-clip]"
+        );
+
+        if (revealClip && sectionRect.width > 0 && sectionRect.height > 0) {
+          const markerX = Math.min(
+            sectionRect.width,
+            Math.max(0, rect.left - sectionRect.left + point.x)
+          );
+          revealClip.setAttribute(
+            "d",
+            buildRevealClipPath(markerX / sectionRect.width, progress)
+          );
+        }
       }
 
       // A step turns on exactly as the marker passes its number.

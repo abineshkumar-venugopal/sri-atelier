@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 
 interface ParallaxProps {
-  /** Still image. Also used as the video poster when `video` is set. */
+  /** Still image used by non-slideshow parallax instances. */
   src: string;
   alt: string;
   mode: "scroll" | "center";
@@ -19,15 +19,7 @@ interface ParallaxProps {
   className: string;
   preload?: boolean;
   imgClassName?: string;
-  /**
-   * Optional background video. Supply WebM first — browsers pick the first
-   * source they can play, and WebM/VP9 is markedly smaller than H.264 at the
-   * same quality. MP4 is the fallback for Safari.
-   *
-   * `src` stays required: it is the poster, so the hero paints instantly and
-   * still looks right if the video is slow, blocked, or missing.
-   */
-  video?: { webm?: string; mp4?: string };
+  slides?: readonly string[];
 }
 
 export default function Parallax({
@@ -38,10 +30,12 @@ export default function Parallax({
   className,
   preload,
   imgClassName,
-  video,
+  slides,
 }: ParallaxProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const slideCount = slides?.length ?? 0;
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -62,7 +56,7 @@ export default function Parallax({
           const middle = rect.top + rect.height / 2;
           const progress = Math.max(
             -1,
-            Math.min(1, (window.innerHeight / 2 - middle) / span)
+            Math.min(1, (window.innerHeight / 2 - middle) / span),
           );
           el.style.transform = `translateY(${progress * rect.height * factor}px)`;
         }
@@ -74,35 +68,64 @@ export default function Parallax({
     return () => window.removeEventListener("scroll", handleScroll);
   }, [mode, factor]);
 
-  // Playback is started here rather than with the autoplay attribute so that
-  // reduced-motion visitors simply keep the poster frame, and so a blocked
-  // autoplay degrades to the poster instead of an empty box.
   useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    el.muted = true; // required before any programmatic play()
-    el.play().catch(() => {
-      /* blocked by the browser — the poster stands in */
-    });
-  }, []);
+    if (
+      slideCount < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    let dwellTimeout: number | undefined;
+    let transitionTimeout: number | undefined;
+
+    const scheduleNextTransition = () => {
+      dwellTimeout = window.setTimeout(() => {
+        setIsTransitioning(true);
+        transitionTimeout = window.setTimeout(() => {
+          setActiveSlideIndex((index) => (index + 1) % slideCount);
+          setIsTransitioning(false);
+          scheduleNextTransition();
+        }, 1500);
+      }, 3000);
+    };
+
+    scheduleNextTransition();
+
+    return () => {
+      if (dwellTimeout !== undefined) {
+        window.clearTimeout(dwellTimeout);
+      }
+      if (transitionTimeout !== undefined) {
+        window.clearTimeout(transitionTimeout);
+      }
+    };
+  }, [slideCount]);
 
   return (
     <div ref={wrapRef} className={className}>
-      {video ? (
-        <video
-          ref={videoRef}
-          poster={src}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className={cn("size-full object-cover", imgClassName)}
-        >
-          {video.webm && <source src={video.webm} type="video/webm" />}
-          {video.mp4 && <source src={video.mp4} type="video/mp4" />}
-        </video>
+      {slides && slideCount > 1 ? (
+        <Fragment key={activeSlideIndex}>
+          <Image
+            src={slides[activeSlideIndex] ?? src}
+            alt={alt}
+            fill
+            className={cn("object-cover", imgClassName)}
+            preload={preload && activeSlideIndex === 0}
+            sizes="100vw"
+          />
+          <Image
+            src={slides[(activeSlideIndex + 1) % slideCount]}
+            alt=""
+            fill
+            className={cn(
+              "object-cover transition-opacity duration-[1500ms] ease-forma",
+              imgClassName,
+              isTransitioning ? "opacity-100" : "opacity-0",
+            )}
+            sizes="100vw"
+          />
+        </Fragment>
       ) : (
         <Image
           src={src}
