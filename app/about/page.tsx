@@ -21,24 +21,15 @@ const valueDelays = [undefined, 1, 2, 3] as const;
 export default function AboutPage() {
   return (
     <>
-      <div className="relative flex h-[70vh] min-h-125 items-end overflow-hidden px-6 pb-20 md:px-15">
-        <Image
-          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=80&fit=crop"
-          alt="Architecture studio"
-          fill
-          className="object-cover"
-          sizes="100vw"
-          preload
-        />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[rgb(42_38_34/55%)] from-40% to-[rgb(42_38_34/15%)]" />
+      <div className="relative flex h-[70vh] min-h-125 items-end overflow-hidden bg-paper px-6 pb-20 md:px-15">
         <div className="relative z-[2]">
-          <p className="mb-5 text-eyebrow uppercase tracking-[0.25em] text-stone">
+          <p className="mb-5 text-eyebrow uppercase tracking-[0.25em] text-black">
             About SRI ATELIER
           </p>
-          <h1 className="font-display text-[clamp(3.5rem,8vw,8rem)] font-light leading-[0.9] tracking-[-0.02em] text-paper">
+          <h1 className="font-display text-[clamp(3.5rem,8vw,8rem)] font-light leading-[0.9] tracking-[-0.02em] text-black">
             Designing spaces,
             <br />
-            <em className="italic text-terracotta-light">creating experiences</em>
+            <em className="italic text-black">creating experiences</em>
           </h1>
         </div>
       </div>
@@ -56,13 +47,13 @@ export default function AboutPage() {
           className="pointer-events-none absolute inset-0 z-[1] bg-paper/15"
         />
         <div className="relative z-[2] mx-auto max-w-4xl text-center">
-          <Reveal
+          {/* <Reveal
             as="p"
             className={`${eyebrowClass} text-center font-semibold`}
             direction="left"
           >
             About SRI ATELIER
-          </Reveal>
+          </Reveal> */}
           <Reveal
             as="p"
             className="mx-auto mb-8 max-w-3xl font-display text-2xl font-normal leading-[1.7] text-ink"
@@ -106,7 +97,7 @@ export default function AboutPage() {
 
       <PracticeMap />
 
-      <div className="flex flex-col items-center justify-between gap-8 bg-mist px-6 py-25 md:flex-row md:gap-0 md:px-15">
+      {/* <div className="flex flex-col items-center justify-between gap-8 bg-mist px-6 py-25 md:flex-row md:gap-0 md:px-15">
         <div>
           <h2 className="mb-3 font-display text-[clamp(2.5rem,4vw,4rem)] font-light italic">
             Work
@@ -120,7 +111,7 @@ export default function AboutPage() {
         <ContactTrigger>
           <Button variant="dark">Get In Touch →</Button>
         </ContactTrigger>
-      </div>
+      </div> */}
 
       <Footer />
     </>

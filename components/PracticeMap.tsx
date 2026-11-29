@@ -7,55 +7,59 @@ import Reveal from "@/components/Reveal";
 import { eyebrowClass, sectionTitleClass } from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
 
-const practices = [
+const coreValues = [
   {
     num: "01",
-    name: "Commercial & Hospitality",
+    name: "Creativity",
     description:
-      "Retail showrooms, corporate offices, restaurants, cafeterias, resorts, and healthcare spaces.",
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=85&fit=crop",
+      "We bring fresh ideas and innovative thinking to every project. We create unique designs that inspire and reflect individuality.",
+    image: "/gallery/commercial/interior/amudha-surabi-cafe/interior-render.png",
   },
   {
     num: "02",
-    name: "Residential",
+    name: "Functionality",
     description:
-      "Custom homes, villas, exterior elevations, modular kitchens, living areas, and traditional pooja rooms.",
-    image:
-      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=85&fit=crop",
+      "We design spaces that balance beauty with practicality. Every detail is planned for comfort, convenience, and everyday living.",
+    image: "/gallery/residential/interior/ram-kumar-residence/hall/living-hall.jpg",
   },
   {
     num: "03",
-    name: "End-to-End Design & Delivery",
+    name: "Quality",
     description:
-      "Architectural planning, space planning, 3D visualisation, working drawings, interior execution, and project coordination.",
-    image:
-      "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=1200&q=85&fit=crop",
+      "We are committed to excellence in every aspect of our work. We focus on fine details, premium materials, and lasting craftsmanship.",
+    image: "/gallery/commercial/interior/club mhindra/conference room/option 1/1_1 - Photo.jpg",
+  },
+  {
+    num: "04",
+    name: "Client Focus",
+    description:
+      "We listen closely to understand every client's needs and vision. We create personalized spaces that reflect their lifestyle and aspirations.",
+    image: "/gallery/residential/interior/essai-residence/living-room.png",
   },
 ] as const;
 
 export default function PracticeMap() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const active = practices[activeIndex];
+  const active = coreValues[activeIndex];
 
   return (
     <section className="bg-paper px-6 py-25 md:px-15">
       <Reveal as="p" className={eyebrowClass}>
-        What We Do
+        OUR CORE VALUES
       </Reveal>
       <Reveal as="h2" className={sectionTitleClass} delay={1}>
-        Design, detail,
+        Creativity, function,
         <br />
-        <em>and delivery.</em>
+        <em>quality &amp; focus.</em>
       </Reveal>
 
       <div className="mt-14 grid items-stretch gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-16">
         <Reveal direction="up" className="relative h-[420px] overflow-hidden bg-mist md:h-[590px]">
-          {practices.map((practice, index) => (
+          {coreValues.map((value, index) => (
             <Image
-              key={practice.name}
-              src={practice.image}
-              alt={`${practice.name} by SRI ATELIER`}
+              key={value.name}
+              src={value.image}
+              alt={`${value.name} by SRI ATELIER`}
               fill
               sizes="(max-width: 768px) 100vw, 52vw"
               className={cn(
@@ -74,11 +78,11 @@ export default function PracticeMap() {
         </Reveal>
 
         <div className="border-t border-fog">
-          {practices.map((practice, index) => {
+          {coreValues.map((value, index) => {
             const isActive = activeIndex === index;
             return (
               <Reveal
-                key={practice.name}
+                key={value.name}
                 direction="up"
                 delay={index === 0 ? undefined : index === 1 ? 1 : index === 2 ? 2 : 3}
               >
@@ -97,7 +101,7 @@ export default function PracticeMap() {
                         isActive ? "text-terracotta" : "text-ash/55",
                       )}
                     >
-                      {practice.num}
+                      {value.num}
                     </span>
                     <div className="flex-1">
                       <span
@@ -108,7 +112,7 @@ export default function PracticeMap() {
                             : "text-ink group-hover:translate-x-2",
                         )}
                       >
-                        {practice.name}
+                        {value.name}
                       </span>
                       <p
                         className={cn(
@@ -119,7 +123,7 @@ export default function PracticeMap() {
                         )}
                       >
                         <span className="max-w-md overflow-hidden text-[0.9rem] leading-[1.8] text-ash">
-                          {practice.description}
+                          {value.description}
                         </span>
                       </p>
                     </div>

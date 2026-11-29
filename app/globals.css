@@ -29,7 +29,7 @@
   --color-terracotta-light: #e8c4b2;
 
   /* Type */
-  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-display: var(--font-dmsans), Arial, sans-serif;
   --font-sans: var(--font-dmsans), sans-serif;
   --text-micro: 0.65rem;
   --text-eyebrow: 0.68rem;
