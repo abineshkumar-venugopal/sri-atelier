@@ -10,4 +10,4 @@ export const eyebrowClass =
 
 /** Large display heading that follows an eyebrow. */
 export const sectionTitleClass =
-  "mb-14 font-display text-[clamp(2.5rem,4vw,3.5rem)] font-medium leading-[1.1] tracking-[-0.01em]";
+  "mb-14 font-display text-[clamp(2.125rem,3.4vw,3rem)] font-medium leading-[1.1] tracking-[-0.01em]";

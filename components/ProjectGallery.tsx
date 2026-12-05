@@ -202,7 +202,7 @@ export default function ProjectGallery({
             <Reveal
               as="h2"
               delay={1}
-              className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-[1.05] tracking-[-0.02em] text-ink"
+              className="font-display text-[clamp(2.125rem,4.25vw,3.75rem)] font-light leading-[1.05] tracking-[-0.02em] text-ink"
             >
               {name}
             </Reveal>

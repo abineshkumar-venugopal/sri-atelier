@@ -16,7 +16,7 @@ export default function QuotePage() {
       <div className="flex min-h-screen flex-col items-center bg-mist px-6 pt-40 pb-25 md:px-15">
         <div className="mb-18 text-center">
           <p className={eyebrowClass}>Start a Project</p>
-          <h1 className="mb-4 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-[1.1]">
+          <h1 className="mb-4 font-display text-[clamp(2.125rem,4.25vw,3.75rem)] font-light leading-[1.1]">
             Get a
             <br />
             <em className="italic text-terracotta">Quote</em>

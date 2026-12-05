@@ -32,7 +32,7 @@ export default function ProjectsPage() {
       <div className="px-6 pt-35 pb-15 md:px-15 md:pt-45 md:pb-24">
         <Reveal
           as="h1"
-          className="font-display text-[clamp(3.5rem,8vw,8rem)] font-light leading-[0.9] tracking-[-0.02em]"
+          className="font-display text-[clamp(3rem,6.8vw,6.8rem)] font-light leading-[0.9] tracking-[-0.02em]"
         >
           Our Projects
         </Reveal>
@@ -94,7 +94,7 @@ export default function ProjectsPage() {
         <div className="relative z-[1] flex min-h-[520px] flex-col justify-center px-10 py-16 md:min-h-[560px] md:px-15">
           <Reveal
             as="h2"
-            className="max-w-[760px] font-display text-[clamp(2.5rem,6vw,5.5rem)] font-light leading-[1.05] text-paper"
+            className="max-w-[760px] font-display text-[clamp(2.125rem,5.1vw,4.5rem)] font-light leading-[1.05] text-paper"
           >
             Transforming Visions
             <br />

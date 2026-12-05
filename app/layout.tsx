@@ -1,16 +1,30 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import PageLoader from "@/components/PageLoader";
 import { ContactProvider } from "@/components/ContactDialog";
 import Nav from "@/components/Nav";
 import { cn } from "@/lib/utils";
 
-const dmSans = DM_Sans({
-  variable: "--font-dmsans",
-  subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
+const btGrotesk = localFont({
+  src: [
+    {
+      path: "./fonts/BTGrotesk-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/BTGrotesk-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/BTGrotesk-RegularItalic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  variable: "--font-bt-grotesk",
 });
 
 export const metadata: Metadata = {
@@ -30,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // entrance animations are held from first paint instead of starting and
       // then pausing once React hydrates. PageLoader clears it.
       data-loading="true"
-      className={cn(dmSans.variable, "h-full antialiased")}
+      className={cn(btGrotesk.variable, "h-full antialiased")}
     >
       <head>
         {/* Without JS the loader can never lift itself, so reveal the page. */}

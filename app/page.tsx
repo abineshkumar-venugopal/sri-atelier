@@ -17,7 +17,7 @@ import LogoMarquee from "@/components/LogoMarquee";
 import ServiceMarque from "@/components/ServiceMarque";
 import { ContactTrigger } from "@/components/ContactDialog";
 import { Button } from "@/components/ui/button";
-import { eyebrowClass, sectionTitleClass } from "@/components/ui/typography";
+import { eyebrowClass } from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
 import {
   projects,
@@ -40,6 +40,8 @@ const featuredItems = homeFeaturedSlugs
 
 const serviceDelays = [undefined, 1, 2, undefined, 1, 2] as const;
 const featuredDelays = [undefined, 1, 2, 3, undefined, 1] as const;
+const homeSectionTitleClass =
+  "mb-14 font-display text-[clamp(2rem,3.1vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.01em]";
 const heroSlides = [
   "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=80&fit=crop",
   "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1800&q=80&fit=crop",
@@ -55,7 +57,7 @@ const sectionPadding = "px-6 py-25 md:px-15";
 export default function HomePage() {
   return (
     <>
-      <section className="relative flex h-screen min-h-175 items-end overflow-hidden pb-24">
+      <section className="relative flex h-screen min-h-175 items-end overflow-hidden pb-12 md:pb-14">
         <Parallax
           className="absolute inset-0 h-[115%] will-change-transform"
           src={heroSlides[0]}
@@ -68,21 +70,20 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 z-[1] bg-gradient-to-b from-[rgb(42_38_34/25%)] to-[rgb(42_38_34/50%)]" />
 
-        {/* Same side padding as the unscrolled nav, so the copy's left edge
-            lines up under the logo. */}
-        <div className="relative z-[2] w-full px-10 text-left text-paper md:px-28">
+        {/* Match the content gutters used by the rest of the page. */}
+        <div className="relative z-[2] w-full px-6 text-left text-paper md:px-15">
           {/* Staggered entrance: each line animates in 200-250ms after the last. */}
           {/* <p className="mb-7 animate-fade-up text-eyebrow uppercase tracking-[0.3em] text-stone opacity-0 [animation-delay:0.3s]">
             Architecture &amp; Design Studio · Est. 2008
           </p> */}
-          <h1 className="mb-7 animate-fade-up font-display text-[clamp(4rem,9vw,9rem)] font-light leading-[0.92] tracking-[-0.02em] opacity-0 [animation-delay:0.5s] [animation-duration:1.1s] max-md:text-[3.5rem]">
+          <h1 className="mb-7 animate-fade-up font-display text-[clamp(3.5rem,7.5vw,7.5rem)] font-light leading-[0.92] tracking-[-0.02em] opacity-0 [animation-delay:0.5s] [animation-duration:1.1s] max-md:text-[3rem]">
             Spaces that
             <br />
-            <em className="italic text-terracotta-light">define</em> lives.
+            <em className="italic text-terracotta-light">define</em> lives
           </h1>
-          <p className="mb-14 animate-fade-up text-[0.9rem] font-light tracking-[0.05em] text-paper/70 opacity-0 [animation-delay:0.75s]">
+          <p className="animate-fade-up text-[0.9rem] font-light tracking-[0.05em] text-paper/70 opacity-0 [animation-delay:0.75s]">
             We craft architecture that stands at the intersection of beauty and
-            purpose.
+            purpose
           </p>
           {/* <div className="flex animate-fade-up justify-start gap-4 opacity-0 [animation-delay:1s]">
             <Button asChild variant="light">
@@ -93,11 +94,6 @@ export default function HomePage() {
             </Button>
           </div> */}
         </div>
-
-        <div className="absolute bottom-10 left-1/2 z-[2] flex -translate-x-1/2 animate-fade-in flex-col items-center gap-2.5 text-micro uppercase tracking-[0.2em] text-paper/50 opacity-0 [animation-delay:1.5s]">
-          {/* <span>Scroll</span> */}
-          <div className="h-12.5 w-px animate-scroll-pulse bg-gradient-to-b from-paper/50 to-transparent" />
-        </div>
       </section>
 
       <section className="bg-paper pt-25 pb-20">
@@ -107,13 +103,11 @@ export default function HomePage() {
           </Reveal>
           <Reveal
             as="h2"
-            className={sectionTitleClass}
+            className={homeSectionTitleClass}
             delay={1}
             direction="up"
           >
-            Recent
-            <br />
-            Projects
+            Recent Projects
           </Reveal>
         </div>
         <Reveal delay={2} direction="up" className="home-image-reveal">
@@ -146,15 +140,13 @@ export default function HomePage() {
           </Reveal>
           <Reveal
             as="h2"
-            className={sectionTitleClass}
+            className={homeSectionTitleClass}
             delay={1}
             direction="up"
           >
-            Creating spaces
+            Creating spaces with
             <br />
-            with purpose
-            <br />
-            and vision.
+            purpose and vision.
           </Reveal>
           <Reveal
             as="p"
@@ -214,7 +206,7 @@ export default function HomePage() {
         </Reveal>
         <Reveal
           as="h2"
-          className={sectionTitleClass}
+          className={homeSectionTitleClass}
           delay={1}
           direction="right"
           effect="slide"
@@ -342,10 +334,13 @@ export default function HomePage() {
         <Reveal as="p" direction="up" className={eyebrowClass}>
           Portfolio
         </Reveal>
-        <Reveal as="h2" className={sectionTitleClass} delay={1} direction="up">
-          Featured
-          <br />
-          Projects
+        <Reveal
+          as="h2"
+          className={homeSectionTitleClass}
+          delay={1}
+          direction="up"
+        >
+          Featured Projects
         </Reveal>
         <div className="mt-14 grid grid-cols-2 gap-0.5 md:grid-cols-3">
           {featuredItems.map((project, i) => (
@@ -379,7 +374,7 @@ export default function HomePage() {
           </Reveal>
           <Reveal
             as="h2"
-            className={sectionTitleClass}
+            className={homeSectionTitleClass}
             delay={1}
             direction="right"
             effect="slide"
@@ -390,11 +385,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-paper px-6 py-30 md:px-15">
+      {/* <section className="bg-paper px-6 py-30 md:px-15">
         <Reveal as="p" direction="up" className={eyebrowClass}>
           In Their Words
         </Reveal>
-        <Reveal as="h2" className={sectionTitleClass} delay={1} direction="up">
+        <Reveal
+          as="h2"
+          className={homeSectionTitleClass}
+          delay={1}
+          direction="up"
+        >
           Client
           <br />
           Stories
@@ -402,7 +402,7 @@ export default function HomePage() {
         <Reveal delay={2} direction="up">
           <TestimonialCarousel items={testimonials} />
         </Reveal>
-      </section>
+      </section> */}
 
       <div className="relative overflow-hidden bg-stone px-6 py-30 text-center md:px-15">
         <Image
@@ -435,7 +435,7 @@ export default function HomePage() {
           <Reveal
             as="h2"
             direction="up"
-            className="mb-12 font-display text-[clamp(2.5rem,6vw,5.5rem)] font-light italic leading-[1.1] text-ink"
+            className="mb-12 font-display text-[clamp(2.125rem,5.1vw,4.5rem)] font-light italic leading-[1.1] text-ink"
           >
             Ready to
             <br />
