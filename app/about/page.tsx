@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRightIcon } from "lucide-react";
 
 import Reveal from "@/components/Reveal";
 import ValueCard from "@/components/ValueCard";
@@ -21,20 +23,31 @@ const valueDelays = [undefined, 1, 2, 3] as const;
 export default function AboutPage() {
   return (
     <>
-      <div className="relative flex h-[70vh] min-h-125 items-end overflow-hidden bg-paper px-6 pb-20 md:px-15">
+      <div className="relative overflow-hidden bg-paper px-6 pt-35 pb-12 md:px-15 md:pt-45 md:pb-14">
         <div className="relative z-[2]">
-          <p className="mb-5 text-eyebrow uppercase tracking-[0.25em] text-black">
+          <h1 className="font-display text-[clamp(3rem,6.8vw,6.8rem)] font-light leading-[0.9] tracking-[-0.02em] text-black">
             About SRI ATELIER
-          </p>
-          <h1 className="font-display text-[clamp(3.5rem,8vw,8rem)] font-light leading-[0.9] tracking-[-0.02em] text-black">
-            Designing spaces,
-            <br />
-            <em className="italic text-black">creating experiences</em>
           </h1>
+          <nav
+            aria-label="Breadcrumb"
+            className="mt-8 flex items-center gap-3 text-[0.72rem] uppercase tracking-[0.16em]"
+          >
+            <Link
+              href="/"
+              className="text-terracotta transition-colors duration-300 hover:text-terracotta-dark"
+            >
+              Home
+            </Link>
+            <ArrowRightIcon
+              aria-hidden="true"
+              className="size-3.5 text-terracotta"
+            />
+            <span className="text-ash">About</span>
+          </nav>
         </div>
       </div>
 
-      <section className="relative isolate overflow-hidden px-6 py-25 md:px-15 md:py-32">
+      <section className="relative isolate overflow-hidden px-6 pt-0 pb-25 md:px-15 md:pb-32">
         <Image
           src="/About-SRI-ATELIER-background.png"
           alt=""
@@ -47,6 +60,12 @@ export default function AboutPage() {
           className="pointer-events-none absolute inset-0 z-[1] bg-paper/15"
         />
         <div className="relative z-[2] mx-auto max-w-4xl text-center">
+          <Reveal
+            as="h2"
+            className="mx-auto mb-8 max-w-none whitespace-nowrap font-display text-[clamp(1rem,3.5vw,2.5rem)] font-light leading-[1.05] tracking-[-0.02em] text-ink"
+          >
+            Designing spaces, <em>creating experiences</em>
+          </Reveal>
           {/* <Reveal
             as="p"
             className={`${eyebrowClass} text-center font-semibold`}
@@ -56,9 +75,10 @@ export default function AboutPage() {
           </Reveal> */}
           <Reveal
             as="p"
-            className="mx-auto mb-8 max-w-3xl font-display text-2xl font-normal leading-[1.7] text-ink"
+            className="mx-auto mb-8 max-w-none font-display text-2xl font-normal leading-[1.7] text-ink"
           >
             Sri Atelier is a Puducherry-based architecture and interior design
+            <br className="hidden sm:block" />
             studio focused on creating beautiful, functional, and comfortable
             spaces.
           </Reveal>

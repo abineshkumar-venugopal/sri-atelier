@@ -37,7 +37,7 @@ export default function ProjectDetail({
         <ProjectBackButton modal={modal} />
         <Reveal
           as="h1"
-          className="max-w-[1100px] font-display text-[clamp(3rem,6vw,6rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
+          className="max-w-[1100px] font-display text-[clamp(2.5rem,5.1vw,5rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
         >
           Project Detail
         </Reveal>
@@ -63,7 +63,7 @@ export default function ProjectDetail({
           <div className="px-6 py-14 md:px-[15%] md:py-20">
             <Reveal
               as="h2"
-              className="mb-8 font-display text-[clamp(2.2rem,4vw,3.5rem)] font-light tracking-[-0.01em] text-ink"
+              className="mb-8 font-display text-[clamp(1.875rem,3.4vw,3rem)] font-light tracking-[-0.01em] text-ink"
             >
               {project.name}
             </Reveal>

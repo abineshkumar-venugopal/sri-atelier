@@ -29,8 +29,8 @@
   --color-terracotta-light: #e8c4b2;
 
   /* Type */
-  --font-display: var(--font-dmsans), Arial, sans-serif;
-  --font-sans: var(--font-dmsans), sans-serif;
+  --font-display: var(--font-bt-grotesk), Arial, sans-serif;
+  --font-sans: var(--font-bt-grotesk), Arial, sans-serif;
   --text-micro: 0.65rem;
   --text-eyebrow: 0.68rem;
   --text-label: 0.72rem;
@@ -90,6 +90,14 @@
     font-weight: 400;
     overflow-x: hidden;
     @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-transform: uppercase;
   }
   /* Tailwind v4 gives buttons the default arrow; show the hand on anything
      clickable, as links already do. */

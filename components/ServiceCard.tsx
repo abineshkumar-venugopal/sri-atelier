@@ -62,7 +62,7 @@ export default function ServiceCard({
         className="mb-8 size-9 text-terracotta transition-transform duration-500 ease-forma group-hover:-translate-y-0.5"
       />
 
-      <h3 className="mb-5 text-[0.95rem] uppercase tracking-[0.16em] text-ink">
+      <h3 className="mb-5 text-[0.8rem] uppercase tracking-[0.16em] text-ink">
         {service.name}
       </h3>
 

@@ -13,21 +13,24 @@ const coreValues = [
     name: "Creativity",
     description:
       "We bring fresh ideas and innovative thinking to every project. We create unique designs that inspire and reflect individuality.",
-    image: "/gallery/commercial/interior/amudha-surabi-cafe/interior-render.png",
+    image:
+      "/gallery/commercial/interior/amudha-surabi-cafe/interior-render.png",
   },
   {
     num: "02",
     name: "Functionality",
     description:
       "We design spaces that balance beauty with practicality. Every detail is planned for comfort, convenience, and everyday living.",
-    image: "/gallery/residential/interior/ram-kumar-residence/hall/living-hall.jpg",
+    image:
+      "/gallery/residential/interior/ram-kumar-residence/hall/living-hall.jpg",
   },
   {
     num: "03",
     name: "Quality",
     description:
       "We are committed to excellence in every aspect of our work. We focus on fine details, premium materials, and lasting craftsmanship.",
-    image: "/gallery/commercial/interior/club mhindra/conference room/option 1/1_1 - Photo.jpg",
+    image:
+      "/gallery/commercial/interior/club mhindra/conference room/option 1/1_1 - Photo.jpg",
   },
   {
     num: "04",
@@ -48,13 +51,16 @@ export default function PracticeMap() {
         OUR CORE VALUES
       </Reveal>
       <Reveal as="h2" className={sectionTitleClass} delay={1}>
-        Creativity, function,
+        Thoughtful design,
         <br />
-        <em>quality &amp; focus.</em>
+        <em>timeless quality.</em>
       </Reveal>
 
       <div className="mt-14 grid items-stretch gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-16">
-        <Reveal direction="up" className="relative h-[420px] overflow-hidden bg-mist md:h-[590px]">
+        <Reveal
+          direction="up"
+          className="relative h-[420px] overflow-hidden bg-mist md:h-[590px]"
+        >
           {coreValues.map((value, index) => (
             <Image
               key={value.name}
@@ -84,7 +90,15 @@ export default function PracticeMap() {
               <Reveal
                 key={value.name}
                 direction="up"
-                delay={index === 0 ? undefined : index === 1 ? 1 : index === 2 ? 2 : 3}
+                delay={
+                  index === 0
+                    ? undefined
+                    : index === 1
+                      ? 1
+                      : index === 2
+                        ? 2
+                        : 3
+                }
               >
                 <button
                   type="button"

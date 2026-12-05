@@ -30,7 +30,7 @@ export default function ProjectHoverDetails({
         <h3
           className={cn(
             "font-display font-light leading-tight text-paper",
-            size === "lg" ? "text-[1.75rem]" : "text-[1.4rem]"
+            size === "lg" ? "text-[1.5rem]" : "text-[1.2rem]"
           )}
         >
           {project.name}

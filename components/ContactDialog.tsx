@@ -190,7 +190,7 @@ function ContactDialog({
             <p className="mb-4 text-eyebrow uppercase tracking-[0.25em] text-bronze">
               Get in touch
             </p>
-            <DialogTitle className="font-display text-[clamp(2rem,3.4vw,2.75rem)] font-light leading-[1.1] text-ink">
+            <DialogTitle className="font-display text-[clamp(1.75rem,2.9vw,2.25rem)] font-light leading-[1.1] text-ink">
               Let&apos;s build something{" "}
               <em className="italic text-terracotta">meaningful</em>
             </DialogTitle>
@@ -246,7 +246,7 @@ function ContactDialog({
               <span className="mb-7 grid size-12 place-items-center rounded-full bg-terracotta text-paper">
                 <CheckIcon className="size-5" strokeWidth={1.5} />
               </span>
-              <h3 className="mb-4 font-display text-[2rem] font-light leading-[1.15] text-ink">
+              <h3 className="mb-4 font-display text-[1.7rem] font-light leading-[1.15] text-ink">
                 Thank you, your enquiry is with us
               </h3>
               <p className="max-w-sm text-[0.9rem] leading-[1.8] text-ash">
